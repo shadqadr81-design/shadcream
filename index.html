@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMÉ — Jasmine Hand Cream</title>
+<meta name="description" content="LUMÉ jasmine hand & body cream. A soft jasmine cream for dry hands and wrists.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+:root{
+  --ink:#2B2622; --ink2:#5a524b; --stage:#E6E2DD; --section:#FAF9F6; --gold:#C9A86A;
+  --line:rgba(43,38,34,.14); --ease:cubic-bezier(.22,.8,.2,1);
+  --u:min(calc(100vw / 1440), calc(100vh / 900));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--section)}
+body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--section);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;z-index:20;top:max(14px,calc(18*var(--u)));left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:max(20px,calc(26*var(--u)));height:max(38px,calc(38*var(--u)));
+  padding:0 max(5px,calc(6*var(--u))) 0 max(16px,calc(22*var(--u)));
+  background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  border-radius:999px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 24px rgba(43,38,34,.06);
+  font-size:max(12px,calc(12.5*var(--u)));white-space:nowrap}
+.nav .wm{font-weight:400;letter-spacing:.42em;font-size:max(12px,calc(13*var(--u)));margin-right:-.42em}
+.nav .vr{width:1px;height:calc(16*var(--u));min-height:12px;background:rgba(43,38,34,.3)}
+.nav .links{display:flex;gap:max(18px,calc(28*var(--u)))}
+.nav .links a{font-weight:400;opacity:.92;transition:opacity .2s}
+.nav .links a:hover{opacity:.55}
+.bag{position:relative;width:24px;height:24px;display:grid;place-items:center}
+.bag svg{width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:-4px;right:-7px;min-width:15px;height:15px;padding:0 4px;border-radius:99px;background:var(--gold);color:#fff;font-size:9px;font-weight:500;display:grid;place-items:center;line-height:1}
+.badge.bump{animation:bump .5s var(--ease)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.pill-shop{height:max(26px,calc(28*var(--u)));padding:0 max(12px,calc(15*var(--u)));display:inline-flex;align-items:center;background:var(--ink);color:#fff;border-radius:999px;font-weight:500;transition:background .25s}
+.pill-shop:hover{background:#4a423c}
+
+/* ---------- STORY ---------- */
+#story{position:relative;height:800vh;background:var(--stage)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--stage);will-change:transform}
+.poster,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poster{object-fit:cover;object-position:center}
+.stage canvas{opacity:0;transition:opacity .4s}
+.stage canvas.ready{opacity:1}
+.eyebrow{font-weight:600;text-transform:uppercase;letter-spacing:.32em;font-size:max(10px,calc(11*var(--u)));margin-right:-.32em}
+
+#heroCopy{position:absolute;inset:0;pointer-events:none;z-index:3}
+#heroCopy a{pointer-events:auto}
+.rise{opacity:0;transform:translateY(14px)}
+body.on .rise{opacity:1;transform:none;transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+.hero-eyebrow{position:absolute;top:calc(84*var(--u));left:0;right:0;text-align:center}
+.hero-desc{position:absolute;bottom:calc(128*var(--u));left:0;right:0;text-align:center;
+  font-size:calc(27*var(--u));font-weight:400;letter-spacing:-.03em;line-height:1.08}
+.cta{position:absolute;bottom:calc(58*var(--u));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:calc(32*var(--u))}
+.pill-out{display:inline-flex;align-items:center;justify-content:center;height:max(40px,calc(44*var(--u)));padding:0 calc(34*var(--u));
+  border:1px solid var(--ink);background:rgba(255,255,255,.5);border-radius:999px;font-size:max(13px,calc(16*var(--u)));font-weight:500;
+  transition:background .25s,color .25s;white-space:nowrap}
+.pill-out:hover{background:var(--ink);color:#fff}
+.link-u{font-size:max(13px,calc(16*var(--u)));text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;white-space:nowrap}
+.cue{position:absolute;right:calc(38*var(--u));bottom:calc(34*var(--u));display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue span{font-size:max(8px,calc(9.5*var(--u)));font-weight:500;letter-spacing:.2em;margin-right:-.2em}
+.cue i{display:block;width:1px;height:calc(20*var(--u));min-height:14px;background:var(--ink);transform-origin:top;animation:cue 2.4s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.chap{position:absolute;left:50%;transform:translateX(-50%);top:calc(92*var(--u));text-align:center;white-space:nowrap;
+  isolation:isolate;z-index:3;pointer-events:none;visibility:hidden}
+.chap.c1{top:auto;bottom:calc(64*var(--u))}
+.chap h2{margin-top:calc(16*var(--u));font-size:calc(46*var(--u));line-height:1.04;letter-spacing:-.035em;font-weight:400}
+.chap h2 .ln{display:block}
+.chap h2 .lt{font-weight:300;color:#3d3631}
+.chap [data-l]{opacity:0;will-change:opacity,transform,filter}
+.chap .btnrow{margin-top:calc(20*var(--u));display:flex;justify-content:center}
+.btn-dark{pointer-events:auto;display:inline-flex;align-items:center;height:max(34px,calc(38*var(--u)));padding:0 calc(22*var(--u));
+  background:var(--ink);color:#fff;border-radius:999px;font-size:max(12px,calc(13.5*var(--u)));font-weight:500;transition:background .25s}
+.btn-dark:hover{background:#4a423c}
+.haze{position:absolute;z-index:-1;left:50%;transform:translateX(-50%);top:calc(-70*var(--u));bottom:calc(-74*var(--u));width:calc(860*var(--u));
+  background:radial-gradient(closest-side,rgba(229,184,158,.78),rgba(229,184,158,.6) 50%,rgba(229,184,158,0));
+  -webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);
+  -webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent);mask-image:radial-gradient(closest-side,#000 45%,transparent);
+  opacity:0;pointer-events:none}
+
+/* ---------- SHOP ---------- */
+#shop{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:calc(96*var(--u)) 0 calc(40*var(--u));background:var(--section)}
+#shop::before{content:"";position:absolute;left:0;right:0;top:calc(-140*var(--u));height:calc(140*var(--u));
+  background:linear-gradient(to bottom,rgba(250,249,246,0),#FAF9F6);pointer-events:none}
+.wrap{width:calc(780*var(--u))}
+.product{display:grid;grid-template-columns:calc(326*var(--u)) 1fr;gap:calc(62*var(--u))}
+.card{aspect-ratio:326/372;border-radius:calc(14*var(--u));background-color:#E3DFDA;
+  background-image:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261208_115638_b8a8604f-1e8e-4fd0-8b71-5528cf5c26b5.png&w=2048&q=85");
+  background-size:306.8% auto;background-position:50% 47%;background-repeat:no-repeat;
+  box-shadow:0 0 0 1px rgba(43,38,34,.06),0 10px 30px rgba(43,38,34,.07)}
+.info{padding-top:calc(14*var(--u))}
+.s-eyebrow{font-size:calc(9.5*var(--u));letter-spacing:.24em;color:var(--ink2);font-weight:500}
+.name{margin-top:calc(12*var(--u));font-size:calc(40*var(--u));font-weight:400;letter-spacing:-.035em;line-height:1.05}
+.name b{font-weight:400;color:#B8925A}
+.desc{margin-top:calc(12*var(--u));font-size:calc(14.5*var(--u));line-height:1.45;max-width:calc(270*var(--u))}
+.price{margin-top:calc(20*var(--u));font-size:calc(27*var(--u));font-weight:400;letter-spacing:-.02em}
+.specs{margin-top:calc(20*var(--u))}
+.spec{display:grid;grid-template-columns:calc(140*var(--u)) 1fr;padding:calc(9*var(--u)) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:calc(10.5*var(--u))}
+.spec+.spec{margin-top:-1px}
+.spec dt{font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.spec dd{color:var(--ink2)}
+.add{margin-top:calc(20*var(--u));display:inline-flex;align-items:center;height:calc(36*var(--u));padding:0 calc(22*var(--u));background:var(--ink);color:#fff;border-radius:999px;font-size:calc(12.5*var(--u));font-weight:500;transition:background .25s}
+.add:hover{background:#4a423c}
+.features{margin-top:calc(34*var(--u));display:grid;grid-template-columns:repeat(3,1fr);gap:calc(30*var(--u))}
+.feat{border-top:1px solid var(--line);padding-top:calc(18*var(--u))}
+.feat small{display:block;font-size:calc(9.5*var(--u));letter-spacing:.1em;color:var(--ink2)}
+.feat h3{margin-top:calc(8*var(--u));font-size:calc(17*var(--u));font-weight:400;letter-spacing:-.02em}
+.feat p{margin-top:calc(5*var(--u));font-size:calc(10.5*var(--u));color:var(--ink2);line-height:1.4}
+.foot{margin-top:calc(72*var(--u));text-align:center;font-size:calc(14*var(--u));letter-spacing:.42em;margin-right:-.42em;font-weight:400}
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+#shop.shown .rv{opacity:1;transform:none}
+
+/* ---------- SMALL SCREENS ---------- */
+@media (max-width:820px),(orientation:portrait){
+  :root{--u:calc(100vw / 820)}
+  .nav .links{display:none}
+  .hero-eyebrow{top:max(78px,calc(150*var(--u)))}
+  .hero-desc{bottom:max(150px,calc(240*var(--u)));font-size:max(22px,calc(46*var(--u)))}
+  .cta{flex-direction:column;gap:14px;bottom:max(40px,calc(90*var(--u)))}
+  .pill-out{height:44px}
+  .cue{display:none}
+  .chap{top:max(84px,calc(160*var(--u)))}
+  .chap.c1,.chap.c2{top:auto;bottom:max(56px,calc(110*var(--u)))}
+  .chap h2{font-size:max(32px,calc(72*var(--u)))}
+  .haze{width:min(118vw,calc(980*var(--u)));top:-48px;bottom:-52px}
+  #shop{padding:96px 32px 40px}
+  .wrap{width:min(560px,calc(100% - 40px))}
+  .product{grid-template-columns:1fr;gap:28px}
+  .card{width:min(100%,420px);margin:0 auto;border-radius:14px}
+  .info{padding-top:0}
+  .s-eyebrow{font-size:11px}
+  .name{font-size:36px;margin-top:12px}
+  .desc{font-size:16px;max-width:340px;margin-top:12px}
+  .price{font-size:26px;margin-top:20px}
+  .specs{margin-top:20px}
+  .spec{grid-template-columns:130px 1fr;font-size:12px;padding:10px 0}
+  .add{height:42px;font-size:14px;padding:0 24px;margin-top:20px}
+  .features{grid-template-columns:1fr;gap:18px;margin-top:34px}
+  .feat{padding-top:16px}
+  .feat small{font-size:11px}
+  .feat h3{font-size:18px;margin-top:6px}
+  .feat p{font-size:13px;margin-top:4px}
+  .foot{font-size:14px;margin-top:56px}
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion:reduce){
+  .rise,body.on .rise{opacity:1;transform:none;transition:none}
+  .rv,#shop.shown .rv{opacity:1;transform:none;transition:none}
+  .cue i{animation:none;transform:scaleY(1)}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="wm" href="#story" data-t="0.12">LUMÉ</a>
+  <span class="vr" aria-hidden="true"></span>
+  <div class="links">
+    <a href="#story" data-t="1.5">The bloom</a>
+    <a href="#story" data-t="6.6">The skin</a>
+    <a href="#shop" data-shop>The scent</a>
+  </div>
+  <a class="bag" href="#shop" data-shop aria-label="Bag">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
+    <span class="badge" id="badge">1</span>
+  </a>
+  <a class="pill-shop" href="#shop" data-shop>Shop</a>
+</nav>
+
+<section id="story" aria-label="LUMÉ jasmine hand cream story">
+  <div class="stage" id="stage">
+    <img class="poster" id="poster" alt="LUMÉ jasmine hand cream tube standing in a pool of pearl cream" src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261208_115638_b8a8604f-1e8e-4fd0-8b71-5528cf5c26b5.png&amp;w=1920&amp;q=85">
+    <canvas id="cv" aria-hidden="true"></canvas>
+
+    <div id="heroCopy">
+      <div class="hero-eyebrow"><div class="rise" style="--d:.15s"><span class="eyebrow">Jasmine Hand Cream · 75 ml</span></div></div>
+      <div class="hero-desc"><div class="rise" style="--d:.27s">A soft jasmine cream for<br>dry hands and wrists.</div></div>
+      <div class="cta">
+        <div class="rise" style="--d:.42s"><a class="pill-out" href="#shop" id="heroAdd">Add to bag · $32</a></div>
+        <div class="rise" style="--d:.5s"><a class="link-u" href="#story" data-t="6.6">See how it works</a></div>
+      </div>
+      <div class="cue"><div class="rise" style="--d:.6s;display:flex;flex-direction:column;align-items:center;gap:8px"><span>SCROLL</span><i></i></div></div>
+    </div>
+
+    <div class="chap c1" data-a="1.35" data-b="3.15" data-s=".09">
+      <div data-l class="eyebrow">The formula</div>
+      <h2><span class="ln" data-l>White jasmine,</span><span class="ln" data-l>in a tube.</span></h2>
+    </div>
+
+    <div class="chap c2" data-a="4.95" data-b="6.0" data-s=".25">
+      <span class="haze" aria-hidden="true"></span>
+      <div data-l class="eyebrow">The problem</div>
+      <h2><span class="ln" data-l>Dry hands</span><span class="ln lt" data-l>feel tight.</span></h2>
+    </div>
+
+    <div class="chap c3" data-a="6.45" data-b="7.95" data-s=".09">
+      <span class="haze" aria-hidden="true"></span>
+      <div data-l class="eyebrow">How to use</div>
+      <h2><span class="ln" data-l>A pea-sized drop.</span><span class="ln lt" data-l>Smooth it in.</span></h2>
+    </div>
+
+    <div class="chap c4" data-a="8.35" data-b="9.75" data-s=".09">
+      <span class="haze" aria-hidden="true"></span>
+      <div data-l class="eyebrow">The result</div>
+      <h2><span class="ln" data-l>Skin softens.</span><span class="ln lt" data-l>Hands feel new.</span></h2>
+      <div class="btnrow" data-l><a class="btn-dark" href="#shop" data-shop>Shop the cream</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop" aria-label="Shop LUMÉ Cream">
+  <div class="wrap">
+    <div class="product">
+      <div class="card rv" role="img" aria-label="LUMÉ jasmine cream tube in a pool of pearl cream with a white jasmine flower" style="--d:0s"></div>
+      <div class="info">
+        <div class="s-eyebrow rv" style="--d:.08s">SHOP</div>
+        <h1 class="name rv" style="--d:.14s">Lumé <b>Cream</b></h1>
+        <p class="desc rv" style="--d:.2s">A luxurious jasmine hand &amp; body cream for soft, hydrated skin.</p>
+        <div class="price rv" style="--d:.26s">$32</div>
+        <dl class="specs rv" style="--d:.32s">
+          <div class="spec"><dt>Key ingredient</dt><dd>Jasmine extract, shea butter</dd></div>
+          <div class="spec"><dt>Texture</dt><dd>Light, silky cream</dd></div>
+          <div class="spec"><dt>Use</dt><dd>Hands, wrists and body</dd></div>
+          <div class="spec"><dt>Pack</dt><dd>Recyclable tube, 75 ml</dd></div>
+        </dl>
+        <div class="rv" style="--d:.38s"><button class="add" id="shopAdd" type="button">Add to bag</button></div>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feat rv" style="--d:0s"><small>01</small><h3>Clean hands</h3><p>Helps keep hands soft and healthy.</p></div>
+      <div class="feat rv" style="--d:.1s"><small>02</small><h3>A small drop</h3><p>Goes a long way, absorbs quickly.</p></div>
+      <div class="feat rv" style="--d:.2s"><small>03</small><h3>Any time</h3><p>Morning, night, whenever.</p></div>
+    </div>
+    <div class="foot">LUMÉ</div>
+  </div>
+</section>
+
+<script>
+(function(){
+'use strict';
+const VIDEO='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261209_073855_a6c40a19-14e8-498f-b726-bef52661e64b.mp4';
+const FPS=25, NF=250;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=clamp(x,0,1);return 1-Math.pow(1-x,3)};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =============== Worker pipeline (WebCodecs) =============== */
+function workerMain(){
+  const post=m=>self.postMessage(m);
+  function encMain(){
+    self.onmessage=async e=>{
+      const {i,bmp}=e.data;
+      const c=new OffscreenCanvas(bmp.width,bmp.height);
+      const x=c.getContext('2d',{willReadFrequently:true});
+      x.drawImage(bmp,0,0); bmp.close();
+      const blob=await c.convertToBlob({type:'image/jpeg',quality:.86});
+      self.postMessage({i,blob});
+    };
+  }
+  function kids(u8,s,e){
+    const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);const out=[];
+    while(s+8<=e){
+      let size=dv.getUint32(s);const type=String.fromCharCode(u8[s+4],u8[s+5],u8[s+6],u8[s+7]);let hdr=8;
+      if(size===1){size=Number(dv.getBigUint64(s+8));hdr=16}else if(size===0){size=e-s}
+      if(size<hdr)break;
+      out.push({type,s,hdr,e:Math.min(s+size,e)});s+=size;
+    }
+    return out;
+  }
+  function parseMoov(u8){
+    const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);
+    const moov=kids(u8,0,u8.length)[0];
+    if(!moov||moov.type!=='moov')throw new Error('no moov');
+    const sub=(b,t)=>kids(u8,b.s+b.hdr,b.e).find(x=>x.type===t);
+    for(const trak of kids(u8,moov.s+moov.hdr,moov.e).filter(b=>b.type==='trak')){
+      const mdia=sub(trak,'mdia');const minf=mdia&&sub(mdia,'minf');const stbl=minf&&sub(minf,'stbl');
+      if(!stbl)continue;
+      const sb=kids(u8,stbl.s+stbl.hdr,stbl.e);const g=t=>sb.find(b=>b.type===t);
+      const stsd=g('stsd');if(!stsd)continue;
+      const ent=kids(u8,stsd.s+stsd.hdr+8,stsd.e)[0];
+      if(!ent||ent.type!=='avc1')continue;
+      const avcC=kids(u8,ent.s+ent.hdr+78,ent.e).find(b=>b.type==='avcC');
+      if(!avcC)continue;
+      const desc=u8.slice(avcC.s+avcC.hdr,avcC.e);
+      const hex=v=>v.toString(16).padStart(2,'0');
+      const codec='avc1.'+hex(desc[1])+hex(desc[2])+hex(desc[3]);
+      // stsz
+      const stsz=g('stsz');let p=stsz.s+stsz.hdr;
+      const fixed=dv.getUint32(p+4),n=dv.getUint32(p+8);const sizes=new Array(n);
+      for(let i=0;i<n;i++)sizes[i]=fixed||dv.getUint32(p+12+i*4);
+      // stsc
+      const stsc=g('stsc');p=stsc.s+stsc.hdr;const sc=dv.getUint32(p+4);const ents=[];
+      for(let i=0;i<sc;i++){const q=p+8+i*12;ents.push({first:dv.getUint32(q),spc:dv.getUint32(q+4)})}
+      // stco / co64
+      const chunkOffs=[];
+      const stco=g('stco'),co64=g('co64');
+      if(stco){p=stco.s+stco.hdr;const c=dv.getUint32(p+4);for(let i=0;i<c;i++)chunkOffs.push(dv.getUint32(p+8+i*4))}
+      else if(co64){p=co64.s+co64.hdr;const c=dv.getUint32(p+4);for(let i=0;i<c;i++)chunkOffs.push(Number(dv.getBigUint64(p+8+i*8)))}
+      else continue;
+      // stss
+      const keys=new Set();const stss=g('stss');
+      if(stss){p=stss.s+stss.hdr;const c=dv.getUint32(p+4);for(let i=0;i<c;i++)keys.add(dv.getUint32(p+8+i*4)-1)}
+      else for(let i=0;i<n;i++)keys.add(i);
+      // stts delta + ctts (for presentation order)
+      let delta=1;const stts=g('stts');
+      if(stts){p=stts.s+stts.hdr;if(dv.getUint32(p+4)>0)delta=dv.getUint32(p+12)||1}
+      const pts=new Array(n);for(let i=0;i<n;i++)pts[i]=i;
+      const ctts=g('ctts');
+      if(ctts){
+        p=ctts.s+ctts.hdr;const c=dv.getUint32(p+4);let si=0;
+        for(let i=0;i<c&&si<n;i++){const cnt=dv.getUint32(p+8+i*8),off=dv.getInt32(p+12+i*8);for(let k=0;k<cnt&&si<n;k++,si++)pts[si]=Math.round(si+off/delta)}
+        const mn=Math.min(...pts);for(let i=0;i<n;i++)pts[i]-=mn;
+      }
+      // sample offsets
+      const offs=new Array(n);let si=0,j=0;
+      for(let c=0;c<chunkOffs.length;c++){
+        while(j+1<ents.length&&ents[j+1].first<=c+1)j++;
+        let o=chunkOffs[c];
+        for(let k=0;k<ents[j].spc&&si<n;k++){offs[si]=o;o+=sizes[si];si++}
+      }
+      return {codec,desc,sizes,offs,keys,pts,n};
+    }
+    throw new Error('no avc track');
+  }
+  function fromTail(tail){
+    for(let i=4;i+4<=tail.length;i++){
+      if(tail[i]===0x6d&&tail[i+1]===0x6f&&tail[i+2]===0x6f&&tail[i+3]===0x76){
+        const s=i-4;const size=new DataView(tail.buffer,tail.byteOffset+s,4).getUint32(0);
+        if(size>8&&s+size<=tail.length){try{return parseMoov(tail.subarray(s,s+size))}catch(e){}}
+      }
+    }
+    return null;
+  }
+  function fromHead(buf,got){
+    let s=0;const dv=new DataView(buf.buffer);
+    while(s+8<=got){
+      let size=dv.getUint32(s);const type=String.fromCharCode(buf[s+4],buf[s+5],buf[s+6],buf[s+7]);
+      if(size===1){if(s+16>got)return null;size=Number(dv.getBigUint64(s+8))}
+      if(size<8)return null;
+      if(type==='moov'){if(s+size<=got){try{return parseMoov(buf.subarray(s,s+size))}catch(e){return null}}return null}
+      s+=size;
+    }
+    return null;
+  }
+  async function run({url,rw,rh}){
+    const head=await fetch(url,{method:'HEAD'});
+    const total=+head.headers.get('content-length');
+    if(!total)throw new Error('no length');
+    const tailStart=Math.max(0,total-262144);
+    let info=null;
+    try{
+      const tr=await fetch(url,{headers:{Range:`bytes=${tailStart}-${total-1}`}});
+      if(tr.status===206)info=fromTail(new Uint8Array(await tr.arrayBuffer()));
+    }catch(e){}
+    const encSrc=URL.createObjectURL(new Blob(['('+encMain.toString()+')()'],{type:'text/javascript'}));
+    const encs=[];let rr=0,inflight=0,done=0,next=0,got=0,dec=null,doneSent=false;
+    const buf=new Uint8Array(total);
+    const sendDone=()=>{if(!doneSent){doneSent=true;post({type:'done'})}};
+    const pump=()=>{
+      if(!info||!dec)return;
+      while(next<info.n&&inflight<12&&got>=info.offs[next]+info.sizes[next]){
+        const o=info.offs[next],s=info.sizes[next];
+        dec.decode(new EncodedVideoChunk({type:info.keys.has(next)?'key':'delta',timestamp:info.pts[next]*40000,data:buf.subarray(o,o+s)}));
+        next++;inflight++;
+      }
+      if(next>=info.n&&!pump.flushed){pump.flushed=true;dec.flush().then(()=>setTimeout(sendDone,2500)).catch(()=>{})}
+    };
+    for(let k=0;k<3;k++){
+      const w=new Worker(encSrc);
+      w.onmessage=e=>{post({type:'frame',i:e.data.i,blob:e.data.blob});inflight--;done++;if(info&&done>=info.n)sendDone();pump()};
+      w.onerror=()=>post({type:'fail'});
+      encs.push(w);
+    }
+    const setup=async inf=>{
+      const cfg={codec:inf.codec,description:inf.desc};
+      const sup=await VideoDecoder.isConfigSupported(cfg);
+      if(!sup.supported)throw new Error('unsupported');
+      dec=new VideoDecoder({
+        output:f=>{
+          const idx=Math.round(f.timestamp/40000);
+          createImageBitmap(f,{resizeWidth:rw,resizeHeight:rh,resizeQuality:'high'}).then(b=>{
+            f.close();encs[rr++%3].postMessage({i:idx,bmp:b},[b]);
+          }).catch(()=>{f.close();post({type:'fail'})});
+        },
+        error:()=>post({type:'fail'})
+      });
+      dec.configure(cfg);
+      info=inf;pump();
+    };
+    if(info){const i0=info;info=null;await setup(i0)}
+    const res=await fetch(url,{headers:{Range:'bytes=0-'+(total-1)}});
+    if(!res.body)throw new Error('no stream');
+    const reader=res.body.getReader();
+    for(;;){
+      const {done:d,value}=await reader.read();
+      if(d)break;
+      buf.set(value,got);got+=value.length;
+      if(!info&&!dec){const inf=fromHead(buf,got);if(inf)await setup(inf)}
+      pump();
+    }
+    pump();
+    if(!dec)throw new Error('no index');
+  }
+  self.onmessage=async e=>{try{await run(e.data)}catch(err){post({type:'fail',msg:String(err)})}};
+}
+
+/* =============== Frame cache =============== */
+const blobs=new Map(), bitmaps=new Map(), loading=new Set();
+let fbStarted=false;
+async function fallback(){
+  if(fbStarted)return;fbStarted=true;
+  try{
+    const v=document.createElement('video');
+    v.muted=true;v.crossOrigin='anonymous';v.playsInline=true;v.preload='auto';v.src=VIDEO;
+    await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=j});
+    const c=document.createElement('canvas');c.width=1440;c.height=810;const x=c.getContext('2d');
+    for(let i=0;i<NF;i++){
+      if(blobs.has(i))continue;
+      v.currentTime=(i+.5)/FPS;
+      await new Promise(r=>{v.onseeked=r});
+      x.drawImage(v,0,0,1440,810);
+      const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));
+      if(b)blobs.set(i,b);
+    }
+  }catch(e){}
+}
+function startCache(){
+  const big=Math.max(screen.width,screen.height)*Math.min(devicePixelRatio||1,2)>1700;
+  if(!(window.VideoDecoder&&window.EncodedVideoChunk&&window.OffscreenCanvas&&window.Worker&&window.createImageBitmap))return fallback();
+  try{
+    const w=new Worker(URL.createObjectURL(new Blob(['('+workerMain.toString()+')()'],{type:'text/javascript'})));
+    w.onmessage=e=>{
+      const d=e.data;
+      if(d.type==='frame')blobs.set(d.i,d.blob);
+      else if(d.type==='fail'){w.terminate();fallback()}
+      else if(d.type==='done'){if(blobs.size<NF)fallback()}
+    };
+    w.onerror=()=>fallback();
+    w.postMessage({url:VIDEO,rw:big?1920:1440,rh:big?1080:810});
+  }catch(e){fallback()}
+}
+
+function nearest(i){
+  for(let d=0;d<=40;d++){
+    let k=i-d;if(k>=0&&bitmaps.has(k))return k;
+    k=i+d;if(k<NF&&bitmaps.has(k))return k;
+  }
+  return -1;
+}
+function schedule(i,dir){
+  const want=[i,i+1];
+  for(let d=1;d<=24;d++)want.push(i+dir*d);
+  for(let d=1;d<=3;d++)want.push(i-dir*d);
+  for(const k of want){
+    if(loading.size>=10)break;
+    if(k<0||k>=NF||bitmaps.has(k)||loading.has(k)||!blobs.has(k))continue;
+    loading.add(k);
+    createImageBitmap(blobs.get(k)).then(b=>{loading.delete(k);bitmaps.set(k,b)}).catch(()=>{loading.delete(k)});
+  }
+  if(bitmaps.size>48){
+    const keys=[...bitmaps.keys()].sort((a,b)=>Math.abs(b-i)-Math.abs(a-i));
+    while(bitmaps.size>36){const k=keys.shift();const b=bitmaps.get(k);bitmaps.delete(k);b&&b.close&&b.close()}
+  }
+}
+
+/* =============== Elements & canvas =============== */
+const story=document.getElementById('story'), stage=document.getElementById('stage');
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), poster=document.getElementById('poster');
+const heroCopy=document.getElementById('heroCopy');
+let sig='', CW=0, CH=0;
+function resize(){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  CW=Math.max(1,Math.round(cv.clientWidth*dpr));CH=Math.max(1,Math.round(cv.clientHeight*dpr));
+  cv.width=CW;cv.height=CH;sig='';
+}
+addEventListener('resize',resize);resize();
+
+let firstDrawn=false;
+function draw(t){
+  const f=clamp(t*FPS,0,NF-1), i=Math.floor(f), mix=f-i;
+  const k=nearest(i);if(k<0)return;
+  const useNext=mix>.02&&i+1<NF&&bitmaps.has(i+1);
+  const s=k+'|'+(useNext?(i+1)+'|'+mix.toFixed(3):'-')+'|'+CW+'x'+CH;
+  if(s===sig)return;sig=s;
+  const draw1=(b,alpha)=>{
+    const sc=Math.max(CW/b.width,CH/b.height),w=b.width*sc,h=b.height*sc;
+    ctx.globalAlpha=alpha;ctx.drawImage(b,(CW-w)/2,(CH-h)/2,w,h);
+  };
+  draw1(bitmaps.get(k),1);
+  if(useNext)draw1(bitmaps.get(i+1),mix);
+  ctx.globalAlpha=1;
+  if(!firstDrawn){firstDrawn=true;cv.classList.add('ready')}
+}
+
+/* =============== Copy states =============== */
+const chaps=[...document.querySelectorAll('.chap')].map(el=>({
+  el,a:+el.dataset.a,b:+el.dataset.b,s:+el.dataset.s,
+  lines:[...el.querySelectorAll('[data-l]')],haze:el.querySelector('.haze')
+}));
+function updateCopy(t){
+  const h=1-ease((t-.2)/.6);
+  heroCopy.style.opacity=h;
+  heroCopy.style.transform=`translateY(${(1-h)*-14}px)`;
+  heroCopy.style.visibility=h<=0?'hidden':'visible';
+  for(const c of chaps){
+    let mx=0;
+    c.lines.forEach((ln,n)=>{
+      const k=Math.min(ease((t-(c.a+n*c.s))/.45),1-ease((t-(c.b+n*.04))/.35));
+      ln.style.opacity=k;
+      if(k>=.999){ln.style.transform='';ln.style.filter=''}
+      else{ln.style.transform=`translateY(${(1-k)*16}px)`;ln.style.filter=`blur(${(1-k)*5}px)`}
+      if(k>mx)mx=k;
+    });
+    c.el.style.visibility=mx<=.001?'hidden':'visible';
+    if(c.haze)c.haze.style.opacity=mx;
+  }
+}
+function release(sr,VH){
+  const out=clamp((VH-sr.bottom)/VH,0,1), k=ease(out);
+  stage.style.transform=k>0?`translateY(${k*18}vh)`:'';
+  const fl=k>0?`blur(${k*10}px)`:'';
+  cv.style.filter=fl;poster.style.filter=fl;
+}
+
+/* =============== Main loop =============== */
+let t=.12, tt=.12, last=performance.now();
+function tick(now){
+  const dt=Math.min(.05,(now-last)/1000||.016);last=now;
+  const sr=story.getBoundingClientRect(), VH=window.innerHeight;
+  const span=Math.max(1,sr.height-VH);
+  const p=clamp(-sr.top/span,0,1);
+  tt=.12+9.88*clamp((p-.015)/.97,0,1);
+  if(reduced)t=tt;
+  else{const d=tt-t;if(Math.abs(d)<.002)t=tt;else t+=d*(1-Math.exp(-dt*5.5))}
+  updateCopy(t);
+  const f=clamp(t*FPS,0,NF-1);
+  const dir=(tt*FPS-f)<0?-1:1;
+  schedule(Math.floor(f),dir);
+  draw(t);
+  release(sr,VH);
+  requestAnimationFrame(tick);
+}
+{ // initial t from current scroll
+  const sr=story.getBoundingClientRect(),VH=innerHeight,p=clamp(-sr.top/Math.max(1,sr.height-VH),0,1);
+  t=tt=.12+9.88*clamp((p-.015)/.97,0,1);
+}
+requestAnimationFrame(tick);
+startCache();
+
+/* =============== Navigation =============== */
+const behavior=reduced?'auto':'smooth';
+function goT(tv){
+  const top=story.getBoundingClientRect().top+scrollY;
+  const y=top+(.015+.97*(tv-.12)/9.88)*(story.offsetHeight-innerHeight);
+  scrollTo({top:y,behavior});
+}
+document.querySelectorAll('[data-t]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goT(+a.dataset.t)}));
+document.querySelectorAll('[data-shop]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('shop').scrollIntoView({behavior})}));
+
+/* =============== Bag =============== */
+let count=1;const badge=document.getElementById('badge');
+function addBag(){
+  count++;badge.textContent=count;
+  badge.classList.remove('bump');void badge.offsetWidth;badge.classList.add('bump');
+}
+document.getElementById('heroAdd').addEventListener('click',e=>{e.preventDefault();addBag();document.getElementById('shop').scrollIntoView({behavior})});
+document.getElementById('shopAdd').addEventListener('click',addBag);
+
+/* =============== Entrance & reveal =============== */
+let entered=false;
+const enter=()=>{if(!entered){entered=true;document.body.classList.add('on')}};
+addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(enter)));
+setTimeout(enter,1500);
+
+const shop=document.getElementById('shop');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){shop.classList.add('shown');io.disconnect()}})},{threshold:.2});
+  io.observe(shop);
+}else shop.classList.add('shown');
+})();
+</script>
+</body>
+</html>
